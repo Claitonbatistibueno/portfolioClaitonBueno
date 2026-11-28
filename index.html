@@ -207,6 +207,25 @@ section.block .wrap { display: grid; grid-template-columns: var(--rail) minmax(0
 .facts dd { margin: 0; max-width: 62ch; }
 .card .link { font-weight: 600; font-size: 0.95rem; }
 
+/* Organisations marquee */
+section.block .wrap > div { min-width: 0; }
+.orgs { padding: 1.1rem 0 1.2rem; margin-bottom: 1.25rem; overflow: hidden; }
+.orgs-title { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 0 1.4rem 0.9rem; }
+.marquee { display: flex; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.track { display: flex; flex-shrink: 0; gap: 1rem; padding-right: 1rem; animation: scroll 38s linear infinite; }
+.marquee:hover .track { animation-play-state: paused; }
+.track li { display: grid; gap: 0.1rem; padding: 0.65rem 1.2rem; border: 1px solid var(--glass-border); border-radius: 12px; background: rgba(255,255,255,0.03); white-space: nowrap; }
+.track .org { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; letter-spacing: -0.01em; }
+.track .kind { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-2); }
+@keyframes scroll { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; flex-wrap: wrap; flex-shrink: 1; padding: 0 1.4rem; }
+  .track[aria-hidden="true"] { display: none; }
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+}
+
 /* Timeline */
 .rows { padding: 0.25rem 1.4rem; }
 .rows > li { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 1.25rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
@@ -234,7 +253,7 @@ section.block.contact .wrap { display: block; }
 footer .wrap { padding-top: 1.25rem; padding-bottom: 2rem; font-size: 0.82rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; justify-content: space-between; }
 
 @media (max-width: 760px) {
-  section.block .wrap { grid-template-columns: 1fr; gap: 0.75rem; padding-top: 2.5rem; padding-bottom: 2.5rem; }
+  section.block .wrap { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; padding-top: 2.5rem; padding-bottom: 2.5rem; }
   .label { padding-top: 0; }
   .hero .wrap { padding-top: 2.75rem; }
   .hero-grid { grid-template-columns: 1fr; gap: 1.5rem; }
@@ -432,8 +451,39 @@ footer .wrap { padding-top: 1.25rem; padding-bottom: 2rem; font-size: 0.82rem; c
     <div class="wrap">
       <div class="label">Projects</div>
       <div>
-        <h2>Things I have built</h2>
+        <h2>Client work and things I have built</h2>
+        <div class="orgs glass" aria-label="Organisations I have worked for or delivered projects with">
+          <p class="orgs-title">Organisations I have worked for or delivered projects with</p>
+          <div class="marquee">
+            <ul class="track"><li><span class="org">Sankhya</span><span class="kind">Employer</span></li><li><span class="org">ThyssenKrupp</span><span class="kind">Client project</span></li><li><span class="org">JBS</span><span class="kind">Client project</span></li><li><span class="org">Marfrig</span><span class="kind">Client project</span></li><li><span class="org">Sementes São Mateus</span><span class="kind">Client project</span></li><li><span class="org">SDL Group</span><span class="kind">Employer</span></li><li><span class="org">SIM Group</span><span class="kind">Employer</span></li><li><span class="org">FCC</span><span class="kind">Employer</span></li></ul>
+            <ul class="track" aria-hidden="true"><li><span class="org">Sankhya</span><span class="kind">Employer</span></li><li><span class="org">ThyssenKrupp</span><span class="kind">Client project</span></li><li><span class="org">JBS</span><span class="kind">Client project</span></li><li><span class="org">Marfrig</span><span class="kind">Client project</span></li><li><span class="org">Sementes São Mateus</span><span class="kind">Client project</span></li><li><span class="org">SDL Group</span><span class="kind">Employer</span></li><li><span class="org">SIM Group</span><span class="kind">Employer</span></li><li><span class="org">FCC</span><span class="kind">Employer</span></li></ul>
+          </div>
+        </div>
         <div class="cards">
+
+          <article class="card glass">
+            <header>
+              <h3>ThyssenKrupp: financial control and accounting compliance</h3>
+              <span class="meta">Client project · German multinational, ~100 countries</span>
+            </header>
+            <dl class="facts">
+              <div><dt>Scope</dt><dd>Accounting compliance and financial control for 18 group companies, reviewing entries, provisions and financial reports in multiple currencies, with results reported in euro.</dd></div>
+              <div><dt>What I did</dt><dd>Led country localisation analysis (e.g. Chile and Panama), mapping local tax, statutory and e-invoicing requirements into functional specifications for the development team. Worked with databases and technical documentation to validate integrations from SAP, ADP and local providers into the corporate SAP environment.</dd></div>
+              <div><dt>Themes</dt><dd><ul class="tags"><li>SAP</li><li>ADP</li><li>E-invoicing</li><li>Localisation</li><li>Multi-currency</li></ul></dd></div>
+            </dl>
+          </article>
+
+          <article class="card glass">
+            <header>
+              <h3>JBS, Marfrig and Sementes São Mateus: accounting and payroll compliance</h3>
+              <span class="meta">Client projects · Agribusiness producers and exporters</span>
+            </header>
+            <dl class="facts">
+              <div><dt>Scope</dt><dd>International finance projects for agribusiness producers and exporters.</dd></div>
+              <div><dt>What I did</dt><dd>Designed compliance and financial routines for international operations, mapping multi-currency processes into each client's existing workflows. Gathered requirements and produced technical documentation for system configuration and development.</dd></div>
+              <div><dt>Themes</dt><dd><ul class="tags"><li>Agribusiness</li><li>Requirements</li><li>Technical documentation</li><li>Multi-currency</li></ul></dd></div>
+            </dl>
+          </article>
 
           <article class="card glass">
             <header>
@@ -486,35 +536,28 @@ footer .wrap { padding-top: 1.25rem; padding-bottom: 2rem; font-size: 0.82rem; c
         <h2>Professional experience</h2>
         <ul class="rows glass">
           <li>
-            <div class="when">Apr 2025 – now</div>
+            <div class="when">Nov 2021 – Apr 2026</div>
             <div>
-              <h3>Accounting and Payroll Specialist</h3>
-              <div class="where">Sankhya Jiva Tecnologia · Milan, Italy (remote, self-employed)</div>
-            </div>
-          </li>
-          <li>
-            <div class="when">Nov 2021 – Jul 2026</div>
-            <div>
-              <h3>ERP Functional Consultant: Finance, Payroll and Accounting</h3>
-              <div class="where">Sankhya Jiva Tecnologia · Remote</div>
+              <h3>Accounting, Finance and Payroll Specialist – ERP Functional Consultant</h3>
+              <div class="where">Sankhya Jiva Technology · Milan, Italy (remote)</div>
               <ul class="points">
-                <li>Supported a multinational client programme across <b>14 to 15 Latin American countries</b>, working with Sankhya, SAP SuccessFactors and ADP depending on the country.</li>
-                <li>Implemented finance modules and payroll for clients, adapting each implementation to the country's tax, statutory and employment rules.</li>
-                <li>Gathered requirements, wrote functional specifications for developers and managed change control within a Scrum delivery model.</li>
-                <li>Led gap analysis, data migration support, user training and user acceptance testing before go-live.</li>
-                <li>Clients across aviation, engineering, construction, agribusiness, logistics, legal services and professional sport.</li>
+                <li>Delivered end-to-end finance, accounting and payroll ERP implementations (Sankhya, SAP SuccessFactors, Metadados and Senior Sistemas), including multinational clients across <b>up to 15 countries</b>.</li>
+                <li>Translated business requirements into functional specifications and process designs, acting as the link between clients and the development team within a Scrum delivery model.</li>
+                <li>Led requirements gathering, gap analysis and system configuration, adapting each solution to local tax, statutory and employment legislation.</li>
+                <li>Supported data migration from legacy systems and managed testing, UAT, change control, end-user training, go-live and post-go-live support.</li>
+                <li>Provided accounting, finance and payroll services to clients in aviation, engineering, construction, agribusiness, logistics, legal services and professional sport.</li>
               </ul>
             </div>
           </li>
           <li>
-            <div class="when">Sep 2019 – Dec 2021</div>
+            <div class="when">Sep 2019 – Nov 2021</div>
             <div>
               <h3>HR and Payroll Coordinator</h3>
-              <div class="where">Sapatinho de Luxo · Manaus, Brazil</div>
+              <div class="where">SDL Group · Footwear and fashion brand</div>
               <ul class="points">
-                <li>Coordinated end-to-end monthly payroll, statutory reporting and payroll to general ledger reconciliation.</li>
+                <li>Coordinated the end-to-end monthly payroll cycle, including gross-to-net calculation, statutory reporting and payroll-to-general-ledger reconciliations.</li>
                 <li>Redesigned the pay structure and reduced overtime, <b>cutting payroll costs by 43%</b>.</li>
-                <li>Implemented the Metadados payroll and time-and-attendance modules, an HR self-service portal and a mobile attendance app.</li>
+                <li>Implemented the Metadados payroll HCM system, time-and-attendance and HR self-service modules, plus a mobile app.</li>
               </ul>
             </div>
           </li>
@@ -522,10 +565,10 @@ footer .wrap { padding-top: 1.25rem; padding-bottom: 2rem; font-size: 0.82rem; c
             <div class="when">May 2015 – Sep 2019</div>
             <div>
               <h3>Payroll Manager</h3>
-              <div class="where">SIM Rede de Postos · Rio Grande do Sul, Brazil</div>
+              <div class="where">SIM Group · Fuel and convenience retail network · Rio Grande do Sul, Brazil</div>
               <ul class="points">
-                <li>Managed end-to-end payroll and its integration with accounting.</li>
-                <li>Set up the HR function from scratch and <b>reduced payroll costs by 27%</b> through workforce planning.</li>
+                <li>Managed end-to-end payroll and its integration with accounting, including payroll postings to the general ledger; set up the HR function from scratch.</li>
+                <li>Reduced payroll costs by <b>27%</b> through workforce planning.</li>
                 <li>Rolled out eSocial, Brazil's digital employer reporting system, and implemented Metadados payroll modules.</li>
               </ul>
             </div>
@@ -534,9 +577,9 @@ footer .wrap { padding-top: 1.25rem; padding-bottom: 2rem; font-size: 0.82rem; c
             <div class="when">Feb 2012 – Feb 2015</div>
             <div>
               <h3>Payroll Officer</h3>
-              <div class="where">FCC · Rio Grande do Sul, Brazil</div>
+              <div class="where">FCC · Chemical components supplier, petrochemical industry · Rio Grande do Sul, Brazil</div>
               <ul class="points">
-                <li>Processed monthly payroll, annual leave and terminations, and prepared statutory tax and social security submissions.</li>
+                <li>Processed end-to-end monthly payroll, including annual leave and leavers, and prepared statutory tax and social security submissions to the Brazilian authorities.</li>
               </ul>
             </div>
           </li>
