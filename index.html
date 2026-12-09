@@ -238,9 +238,19 @@ section.block .wrap > div { min-width: 0; }
           mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .track { display: flex; flex-shrink: 0; gap: 1rem; padding-right: 1rem; animation: scroll 38s linear infinite; }
 .marquee:hover .track { animation-play-state: paused; }
-.track li { display: grid; gap: 0.1rem; padding: 0.65rem 1.2rem; border: 1px solid var(--glass-border); border-radius: 12px; background: rgba(255,255,255,0.03); white-space: nowrap; }
+.track li { display: grid; gap: 0.45rem; align-content: center; justify-items: start; min-height: 5.2rem; padding: 0.65rem 1.2rem; border: 1px solid var(--glass-border); border-radius: 12px; background: rgba(255,255,255,0.03); white-space: nowrap; }
 .track .org { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; letter-spacing: -0.01em; }
 .track .kind { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-2); }
+.track .logo { display: block; height: 30px;
+}
+.logo-row { display: flex; align-items: center; gap: 0.6rem; }
+.logo-row .logo { height: 40px !important; }
+.track .logo[data-tall], .stack img[data-tall] { height: 46px; }
+.track .logo { width: auto; opacity: 0.92; }
+.stack { margin-top: 0.4rem; padding: 0 1.4rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.2rem; }
+.stack-title { padding-top: 1.1rem; border-top: 1px solid var(--line); margin: 1.1rem 1.4rem 0; padding-left: 0; padding-right: 0; }
+.stack img { height: 30px; width: auto; opacity: 0.85; transition: opacity .2s; }
+.stack img:hover { opacity: 1; }
 @keyframes scroll { to { transform: translateX(-100%); } }
 @media (prefers-reduced-motion: reduce) {
   .track { animation: none; flex-wrap: wrap; flex-shrink: 1; padding: 0 1.4rem; }
@@ -478,8 +488,15 @@ footer .wrap { padding-top: 1.25rem; padding-bottom: 2rem; font-size: 0.82rem; c
         <div class="orgs glass" aria-label="Organisations I have worked for or delivered projects with">
           <p class="orgs-title">Organisations I have worked for or delivered projects with</p>
           <div class="marquee">
-            <ul class="track"><li><span class="org">Sankhya</span><span class="kind">Employer</span></li><li><span class="org">ThyssenKrupp</span><span class="kind">Client project</span></li><li><span class="org">JBS</span><span class="kind">Client project</span></li><li><span class="org">Marfrig</span><span class="kind">Client project</span></li><li><span class="org">Sementes São Mateus</span><span class="kind">Client project</span></li><li><span class="org">SDL Group</span><span class="kind">Employer</span></li><li><span class="org">SIM Group</span><span class="kind">Employer</span></li><li><span class="org">FCC</span><span class="kind">Employer</span></li></ul>
-            <ul class="track" aria-hidden="true"><li><span class="org">Sankhya</span><span class="kind">Employer</span></li><li><span class="org">ThyssenKrupp</span><span class="kind">Client project</span></li><li><span class="org">JBS</span><span class="kind">Client project</span></li><li><span class="org">Marfrig</span><span class="kind">Client project</span></li><li><span class="org">Sementes São Mateus</span><span class="kind">Client project</span></li><li><span class="org">SDL Group</span><span class="kind">Employer</span></li><li><span class="org">SIM Group</span><span class="kind">Employer</span></li><li><span class="org">FCC</span><span class="kind">Employer</span></li></ul>
+            <ul class="track"><li><img data-tall class="logo" src="images/logos/sankhya.png" alt="Sankhya" height="30" loading="lazy"><span class="kind">Employer</span></li><li><img data-tall class="logo" src="images/logos/thyssenkrupp.png" alt="ThyssenKrupp" height="30" loading="lazy"><span class="kind">Client project</span></li><li><img class="logo" src="images/logos/jbs.png" alt="JBS" height="30" loading="lazy"><span class="kind">Client project</span></li><li><img class="logo" src="images/logos/marfrig.png" alt="Marfrig" height="30" loading="lazy"><span class="kind">Client project</span></li><li><img data-tall class="logo" src="images/logos/sementes-sao-mateus.png" alt="Sementes São Mateus" height="30" loading="lazy"><span class="kind">Client project</span></li><li><span class="logo-row"><img class="logo" data-tall src="images/logos/sdl-group.png" alt="" height="40" loading="lazy"><span class="org">SDL Group</span></span><span class="kind">Employer</span></li><li><img class="logo" data-tall src="images/logos/sim-group.png" alt="SIM Group" height="46" loading="lazy"><span class="kind">Employer</span></li><li><img class="logo" src="images/logos/fcc.png" alt="FCC" height="30" loading="lazy" style="height:36px"><span class="kind">Employer</span></li></ul>
+            <ul class="track" aria-hidden="true"><li><img data-tall class="logo" src="images/logos/sankhya.png" alt="Sankhya" height="30" loading="lazy"><span class="kind">Employer</span></li><li><img data-tall class="logo" src="images/logos/thyssenkrupp.png" alt="ThyssenKrupp" height="30" loading="lazy"><span class="kind">Client project</span></li><li><img class="logo" src="images/logos/jbs.png" alt="JBS" height="30" loading="lazy"><span class="kind">Client project</span></li><li><img class="logo" src="images/logos/marfrig.png" alt="Marfrig" height="30" loading="lazy"><span class="kind">Client project</span></li><li><img data-tall class="logo" src="images/logos/sementes-sao-mateus.png" alt="Sementes São Mateus" height="30" loading="lazy"><span class="kind">Client project</span></li><li><span class="logo-row"><img class="logo" data-tall src="images/logos/sdl-group.png" alt="" height="40" loading="lazy"><span class="org">SDL Group</span></span><span class="kind">Employer</span></li><li><img class="logo" data-tall src="images/logos/sim-group.png" alt="SIM Group" height="46" loading="lazy"><span class="kind">Employer</span></li><li><img class="logo" src="images/logos/fcc.png" alt="FCC" height="30" loading="lazy" style="height:36px"><span class="kind">Employer</span></li></ul>
+          </div>
+          <p class="orgs-title stack-title">Business systems I have implemented</p>
+          <div class="stack">
+            <img src="images/logos/sap.png" alt="SAP (SuccessFactors)" title="SAP SuccessFactors" height="30" loading="lazy">
+            <img data-tall src="images/logos/sankhya.png" alt="Sankhya ERP" title="Sankhya ERP" height="30" loading="lazy">
+            <img src="images/logos/senior.png" alt="Senior Sistemas" title="Senior Sistemas" height="30" loading="lazy">
+            <img data-tall src="images/logos/metadados.png" alt="Metadados" title="Metadados" height="30" loading="lazy">
           </div>
         </div>
         <div class="cards">
