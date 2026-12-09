@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claiton Bueno Portfolio</title>
-<meta name="description" content="Claiton Batisti Bueno: ERP, finance and payroll systems consultant with 10+ years of international experience, now studying Immersive Software Engineering at the University of Limerick. Open to residency from June 2027.">
+<meta name="description" content="Claiton Batisti Bueno: ERP, finance and payroll systems consultant with 12+ years of international experience, now studying Immersive Software Engineering at the University of Limerick. Open to residency from June 2027.">
 <meta property="og:title" content="Claiton Batisti Bueno | Finance systems and software engineering">
 <meta property="og:description" content="12+ years in International Finance, Payroll and ERP implementation. Immersive Software Engineering student at the University of Limerick. Open to residency from June 2027.">
 <meta property="og:type" content="website">
@@ -268,15 +268,15 @@ section.block .wrap > div { min-width: 0; }
           mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .track { display: flex; flex-shrink: 0; gap: 1rem; padding-right: 1rem; animation: scroll 38s linear infinite; }
 .marquee:hover .track { animation-play-state: paused; }
-.track li { display: grid; gap: 0.45rem; align-content: center; justify-items: start; min-height: 5.2rem; padding: 0.65rem 1.2rem; border: 1px solid var(--glass-border); border-radius: 12px; background: rgba(255,255,255,0.03); white-space: nowrap; }
+.track li { display: grid; grid-template-rows: 54px auto; gap: 0.6rem; align-content: center; justify-items: center; width: 11.5rem; height: 7rem; flex: none; padding: 0.8rem 1.1rem; text-align: center; border: 1px solid var(--glass-border); border-radius: 12px; background: rgba(255,255,255,0.03); white-space: nowrap; }
 .track .org { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; letter-spacing: -0.01em; }
 .track .kind { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-2); }
-.track .logo { display: block; height: 30px;
-}
-.logo-row { display: flex; align-items: center; gap: 0.6rem; }
-.logo-row .logo { height: 40px !important; }
-.track .logo[data-tall], .stack img[data-tall] { height: 46px; }
-.track .logo { width: auto; opacity: 0.92; }
+.track .mark { width: 100%; max-width: 124px; height: 54px; display: flex; align-items: center; justify-content: center; gap: 0.55rem; }
+.track .logo { display: block; width: 100%; height: 100%; object-fit: contain; opacity: 0.92; }
+.track .mark .org { font-size: 1rem; }
+.track .mark.with-name { max-width: none; }
+.track .mark.with-name .logo { width: 44px; flex: none; }
+.stack img[data-tall] { height: 46px; }
 .stack { margin-top: 0.4rem; padding: 0 1.4rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.2rem; }
 .stack-title { padding-top: 1.1rem; border-top: 1px solid var(--line); margin: 1.1rem 1.4rem 0; padding-left: 0; padding-right: 0; }
 .stack img { height: 30px; width: auto; opacity: 0.85; transition: opacity .2s; }
@@ -389,7 +389,7 @@ footer .wrap { padding-top: 1.25rem; padding-bottom: 2rem; font-size: 0.82rem; c
         <div>
           <span class="status">Open to ISE residency · June to December 2027</span>
           <h1>Finance and Payroll Systems Consultant, <em>training as a Software Engineer.</em></h1>
-          <p class="lede">I have more than ten years of experience in payroll, accounting and ERP implementation for organisations in Latin America and Europe. I am now a first-year Immersive Software Engineering student at the University of Limerick, learning to build the kind of systems I used to configure.</p>
+          <p class="lede">I have more than 12 years of experience in Finance, Payroll, Accounting and ERP implementation for organisations in Latin America and Europe. I am now a first-year Immersive Software Engineering student at the University of Limerick, learning to build the kind of systems I used to configure.</p>
           <div class="actions">
             <a class="btn primary" href="mailto:claitonbatistibueno@gmail.com">Email me</a>
             <a class="btn" href="https://www.linkedin.com/in/claitonbatistibueno/">LinkedIn</a>
@@ -531,8 +531,8 @@ footer .wrap { padding-top: 1.25rem; padding-bottom: 2rem; font-size: 0.82rem; c
         <div class="orgs glass" aria-label="Organisations I have worked for or delivered projects with">
           <p class="orgs-title">Organisations I have worked for or delivered projects with</p>
           <div class="marquee">
-            <ul class="track"><li><img data-tall class="logo" src="images/logos/sankhya.png" alt="Sankhya" height="30" loading="lazy"><span class="kind">Employer</span></li><li><img data-tall class="logo" src="images/logos/thyssenkrupp.png" alt="ThyssenKrupp" height="30" loading="lazy"><span class="kind">Client project</span></li><li><img class="logo" src="images/logos/jbs.png" alt="JBS" height="30" loading="lazy"><span class="kind">Client project</span></li><li><img class="logo" src="images/logos/marfrig.png" alt="Marfrig" height="30" loading="lazy"><span class="kind">Client project</span></li><li><img data-tall class="logo" src="images/logos/sementes-sao-mateus.png" alt="Sementes São Mateus" height="30" loading="lazy"><span class="kind">Client project</span></li><li><span class="logo-row"><img class="logo" data-tall src="images/logos/sdl-group.png" alt="" height="40" loading="lazy"><span class="org">SDL Group</span></span><span class="kind">Employer</span></li><li><img class="logo" data-tall src="images/logos/sim-group.png" alt="SIM Group" height="46" loading="lazy"><span class="kind">Employer</span></li><li><img class="logo" src="images/logos/fcc.png" alt="FCC" height="30" loading="lazy" style="height:36px"><span class="kind">Employer</span></li></ul>
-            <ul class="track" aria-hidden="true"><li><img data-tall class="logo" src="images/logos/sankhya.png" alt="Sankhya" height="30" loading="lazy"><span class="kind">Employer</span></li><li><img data-tall class="logo" src="images/logos/thyssenkrupp.png" alt="ThyssenKrupp" height="30" loading="lazy"><span class="kind">Client project</span></li><li><img class="logo" src="images/logos/jbs.png" alt="JBS" height="30" loading="lazy"><span class="kind">Client project</span></li><li><img class="logo" src="images/logos/marfrig.png" alt="Marfrig" height="30" loading="lazy"><span class="kind">Client project</span></li><li><img data-tall class="logo" src="images/logos/sementes-sao-mateus.png" alt="Sementes São Mateus" height="30" loading="lazy"><span class="kind">Client project</span></li><li><span class="logo-row"><img class="logo" data-tall src="images/logos/sdl-group.png" alt="" height="40" loading="lazy"><span class="org">SDL Group</span></span><span class="kind">Employer</span></li><li><img class="logo" data-tall src="images/logos/sim-group.png" alt="SIM Group" height="46" loading="lazy"><span class="kind">Employer</span></li><li><img class="logo" src="images/logos/fcc.png" alt="FCC" height="30" loading="lazy" style="height:36px"><span class="kind">Employer</span></li></ul>
+            <ul class="track"><li><span class="mark"><img data-tall class="logo" src="images/logos/sankhya.png" alt="Sankhya" loading="lazy"></span><span class="kind">Employer</span></li><li><span class="mark"><img data-tall class="logo" src="images/logos/thyssenkrupp.png" alt="ThyssenKrupp" loading="lazy"></span><span class="kind">Client project</span></li><li><span class="mark"><img class="logo" src="images/logos/jbs.png" alt="JBS" loading="lazy"></span><span class="kind">Client project</span></li><li><span class="mark"><img class="logo" src="images/logos/marfrig.png" alt="Marfrig" loading="lazy"></span><span class="kind">Client project</span></li><li><span class="mark"><img data-tall class="logo" src="images/logos/sementes-sao-mateus.png" alt="Sementes São Mateus" loading="lazy"></span><span class="kind">Client project</span></li><li><span class="mark with-name"><img class="logo" data-tall src="images/logos/sdl-group.png" alt="" loading="lazy"><span class="org">SDL Group</span></span><span class="kind">Employer</span></li><li><span class="mark"><img class="logo" data-tall src="images/logos/sim-group.png" alt="SIM Group" loading="lazy"></span><span class="kind">Employer</span></li><li><span class="mark"><img class="logo" src="images/logos/fcc.png" alt="FCC" loading="lazy"></span><span class="kind">Employer</span></li></ul>
+            <ul class="track" aria-hidden="true"><li><span class="mark"><img data-tall class="logo" src="images/logos/sankhya.png" alt="Sankhya" loading="lazy"></span><span class="kind">Employer</span></li><li><span class="mark"><img data-tall class="logo" src="images/logos/thyssenkrupp.png" alt="ThyssenKrupp" loading="lazy"></span><span class="kind">Client project</span></li><li><span class="mark"><img class="logo" src="images/logos/jbs.png" alt="JBS" loading="lazy"></span><span class="kind">Client project</span></li><li><span class="mark"><img class="logo" src="images/logos/marfrig.png" alt="Marfrig" loading="lazy"></span><span class="kind">Client project</span></li><li><span class="mark"><img data-tall class="logo" src="images/logos/sementes-sao-mateus.png" alt="Sementes São Mateus" loading="lazy"></span><span class="kind">Client project</span></li><li><span class="mark with-name"><img class="logo" data-tall src="images/logos/sdl-group.png" alt="" loading="lazy"><span class="org">SDL Group</span></span><span class="kind">Employer</span></li><li><span class="mark"><img class="logo" data-tall src="images/logos/sim-group.png" alt="SIM Group" loading="lazy"></span><span class="kind">Employer</span></li><li><span class="mark"><img class="logo" src="images/logos/fcc.png" alt="FCC" loading="lazy"></span><span class="kind">Employer</span></li></ul>
           </div>
           <p class="orgs-title stack-title">Business systems I have implemented</p>
           <div class="stack">
