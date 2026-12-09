@@ -165,6 +165,28 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 }
 @media (prefers-reduced-motion: reduce) { .blob { animation: none; } }
 
+/* Industry learning */
+.intro { color: var(--muted); max-width: 62ch; margin-bottom: 1.75rem; }
+.events { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); gap: 1rem; }
+.event { padding: 0; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+.event img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #16213a; border-bottom: 1px solid var(--glass-border); }
+.event .body { padding: 1.25rem 1.35rem 1.4rem; display: grid; gap: 0.8rem; align-content: start; }
+.event h3 { font-size: 1.1rem; }
+.refl { display: grid; gap: 0.55rem; margin: 0; }
+.refl dt { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-2); }
+.refl dd { margin: 0.1rem 0 0; color: var(--muted); font-size: 0.93rem; }
+.skillset { display: grid; gap: 0.4rem; padding-top: 0.8rem; border-top: 1px solid var(--line); }
+.skillset .tags li { font-size: 0.78rem; }
+.skillset .tags li.hard { border-color: rgba(127,168,255,0.45); color: var(--accent); }
+.skillset .tags li.soft { border-color: rgba(94,234,212,0.4); color: var(--accent-2); }
+.legend { display: flex; gap: 1rem; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); margin: -0.75rem 0 1.25rem; }
+.legend span::before { content: ""; display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 3px; margin-right: 0.4rem; vertical-align: -1px; }
+.legend .h::before { background: var(--accent); } .legend .s::before { background: var(--accent-2); }
+.connect { margin-top: 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 1rem 1.5rem; }
+.connect h3 { grid-column: 1 / -1; font-size: 1.15rem; margin: 0; }
+.connect div h4 { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin: 0 0 0.35rem; }
+.connect div p { color: var(--muted); font-size: 0.93rem; margin: 0; }
+
 /* Summary statement */
 .statement { margin: 3rem 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .statement div { padding: 1.1rem 1.25rem; border-left: 1px solid var(--line); }
@@ -283,6 +305,7 @@ footer .wrap { padding-top: 1.25rem; padding-bottom: 2rem; font-size: 0.82rem; c
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
+      <a href="#industry">Industry</a>
       <a href="#beyond">Beyond the classroom</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -612,6 +635,83 @@ footer .wrap { padding-top: 1.25rem; padding-bottom: 2rem; font-size: 0.82rem; c
             </div>
           </li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="industry">
+    <div class="wrap">
+      <div class="label">Industry learning</div>
+      <div>
+        <h2>What I have learned from industry</h2>
+        <p class="intro">Reflections on talks, panels and workshops during the CS4431 Careers Lab module — what I took from each, and the skills they built.</p>
+        <div class="legend"><span class="h">Hard skills</span><span class="s">Soft skills</span></div>
+        <div class="events">
+          <article class="glass event">
+            <img src="images/industry-ai-panel.jpg" alt="Industry panel of eleven speakers seated in front of a screen reading AI at work, CSIS Hackathon 2026" loading="lazy">
+            <div class="body">
+              <p class="meta">CSIS Hackathon · 14 Nov 2026</p>
+              <h3>AI at Work — industry panel</h3>
+              <dl class="refl">
+                <div><dt>Key message</dt><dd>Engineers from industry, moderated by Prof Patrick Healy, explained how AI is already part of their daily work, and how it will shape ours.</dd></div>
+                <div><dt>What surprised me</dt><dd>How many of the panellists were recent graduates, already using AI tools as a normal part of the job.</dd></div>
+                <div><dt>What challenged my thinking</dt><dd>AI does not remove the need to understand code. It raises the bar: you have to read, review and judge what the tool produces.</dd></div>
+                <div><dt>Career impact</dt><dd>I will put more weight on reading and tracing code, and on knowing the business domain, which is where my finance background counts.</dd></div>
+              </dl>
+              <div class="skillset"><ul class="tags"><li class="hard">AI-assisted development</li><li class="hard">Code review</li><li class="soft">Adaptability</li><li class="soft">Critical thinking</li></ul></div>
+            </div>
+          </article>
+          <article class="glass event">
+            <img style="object-position: 0% 15%" src="images/industry-npd.jpg" alt="Sir George Buckley presenting a New Product Process slide showing phases from feasibility to post-launch" loading="lazy">
+            <div class="body">
+              <p class="meta">Guest lecture · Sir George Buckley</p>
+              <h3>New Product Development process</h3>
+              <dl class="refl">
+                <div><dt>Key message</dt><dd>Drawing on his years as Chairman and CEO of 3M, he showed that products move through clear phases — feasibility, development, scale-up, launch and post-launch — and each phase needs a defined goal before moving on.</dd></div>
+                <div><dt>What surprised me</dt><dd>How much work happens before any code: a business plan, a technical solution and a valid value proposition.</dd></div>
+                <div><dt>What challenged my thinking</dt><dd>Good engineering is not only building things right, but building the right thing for a real customer.</dd></div>
+                <div><dt>Career impact</dt><dd>In residency I want to understand the business case behind a feature, as I did with system rollouts in finance.</dd></div>
+              </dl>
+              <div class="skillset"><ul class="tags"><li class="hard">Stage-gate process</li><li class="hard">Value proposition</li><li class="hard">Product lifecycle</li><li class="soft">Commercial awareness</li></ul></div>
+            </div>
+          </article>
+          <article class="glass event">
+            <img style="object-position: 50% 55%" src="images/industry-marshmallow.jpg" alt="Three students building a spaghetti and marshmallow tower on a table" loading="lazy">
+            <div class="body">
+              <p class="meta">Team workshop · Careers Lab</p>
+              <h3>Spaghetti &amp; Marshmallow Challenge</h3>
+              <dl class="refl">
+                <div><dt>Key message</dt><dd>With a fixed budget and 20 minutes, teams had to choose resources, plan and build the tallest stable structure.</dd></div>
+                <div><dt>What surprised me</dt><dd>Our tower stood only once we stopped debating and started testing small versions early.</dd></div>
+                <div><dt>What challenged my thinking</dt><dd>Planning too long is a risk in itself. Fast prototypes give better information than long discussions.</dd></div>
+                <div><dt>Career impact</dt><dd>I will favour short iterations and early feedback, the same idea behind Agile and Scrum.</dd></div>
+              </dl>
+              <div class="skillset"><ul class="tags"><li class="hard">Prototyping</li><li class="hard">Resource budgeting</li><li class="hard">Iterative delivery</li><li class="soft">Teamwork</li><li class="soft">Time management</li></ul></div>
+            </div>
+          </article>
+          <article class="glass event">
+            <img src="images/industry-ise-cohort.jpg" alt="ISE student cohort in matching hoodies outside a University of Limerick building" loading="lazy">
+            <div class="body">
+              <p class="meta">ISE induction · Sept 2026</p>
+              <h3>Joining the ISE cohort</h3>
+              <dl class="refl">
+                <div><dt>Key message</dt><dd>ISE is built around working with others: residencies, team projects and industry partners from day one.</dd></div>
+                <div><dt>What surprised me</dt><dd>How different our backgrounds are — and how much I could learn from younger classmates, and they from my work experience.</dd></div>
+                <div><dt>What challenged my thinking</dt><dd>Ten years of experience does not mean I already know how to learn in a new field. I had to start again with humility.</dd></div>
+                <div><dt>Career impact</dt><dd>I will use my network in the cohort and contribute my finance and payroll knowledge to team projects.</dd></div>
+              </dl>
+              <div class="skillset"><ul class="tags"><li class="hard">Git workflows</li><li class="hard">Team documentation</li><li class="soft">Collaboration</li><li class="soft">Networking</li><li class="soft">Resilience</li></ul></div>
+            </div>
+          </article>
+        </div>
+
+        <h2 class="sub">Career Connect and networking</h2>
+        <div class="panel glass connect">
+          <div><h4>Expectations</h4><p>I expected to meet residency partners and understand which companies hire students with a background like mine, in finance and business systems.</p></div>
+          <div><h4>Employers and residencies</h4><p>Companies value students who can learn fast and communicate well, not only those who already code well. Domain knowledge is a real advantage.</p></div>
+          <div><h4>What stood out</h4><p>The hackathon panel: engineers close to my career stage, speaking openly about how they use AI tools and how they got their roles.</p></div>
+          <div><h4>Actions</h4><p>Connect with speakers on LinkedIn, target fintech, HCM and accounting-systems partners for my 2027 residency, and keep this portfolio up to date.</p></div>
+        </div>
       </div>
     </div>
   </section>
