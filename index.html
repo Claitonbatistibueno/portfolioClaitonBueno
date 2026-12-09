@@ -187,6 +187,36 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .connect div h4 { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin: 0 0 0.35rem; }
 .connect div p { color: var(--muted); font-size: 0.93rem; margin: 0; }
 
+/* ViDA timeline */
+.vida-pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem,100%),1fr)); gap: 0.75rem; }
+.pillar { display: flex; gap: 0.75rem; align-items: center; padding: 0.8rem 0.9rem; border: 1px solid var(--glass-border); border-radius: 12px; background: rgba(255,255,255,0.03); }
+.pillar svg { flex: none; width: 34px; height: 34px; }
+.pillar b { display: block; font-size: 0.92rem; }
+.pillar span { font-size: 0.8rem; color: var(--muted); }
+.timeline { list-style: none; position: relative; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 0.5rem; padding-top: 1.6rem; margin: 0.4rem 0 0.2rem; }
+.timeline::before { content: ""; position: absolute; left: 0.4rem; right: 0.4rem; top: 0.55rem; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); opacity: 0.6; }
+.timeline li { position: relative; list-style: none; }
+.timeline li::before { content: ""; position: absolute; top: -1.35rem; left: 0; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--paper); border: 2px solid var(--accent); }
+.timeline li.key::before { background: var(--accent-2); border-color: var(--accent-2); box-shadow: 0 0 0 5px rgba(94,234,212,0.15); }
+.timeline .yr { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink); font-weight: 600; }
+.timeline p { font-size: 0.8rem; color: var(--muted); margin-top: 0.15rem; }
+@media (max-width: 760px) { .timeline { grid-template-columns: 1fr; padding-top: 0; padding-left: 1.6rem; gap: 0.9rem; } .timeline::before { left: 0.33rem; right: auto; top: 0.3rem; bottom: 0.3rem; width: 2px; height: auto; } .timeline li::before { top: 0.2rem; left: -1.6rem; } }
+
+/* Where next */
+.goals { display: grid; gap: 1rem; counter-reset: g; }
+.goal { padding: 1.2rem 1.35rem; display: grid; grid-template-columns: 2.4rem minmax(0,1fr) auto; gap: 0.3rem 1rem; align-items: start; }
+.goal::before { counter-increment: g; content: counter(g, decimal-leading-zero); font-family: var(--font-mono); font-size: 1.1rem; color: var(--accent); padding-top: 0.1rem; grid-row: span 3; }
+.goal h3 { font-size: 1.05rem; }
+.goal .due { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--on-accent); background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 999px; padding: 0.2rem 0.65rem; white-space: nowrap; }
+.goal p { grid-column: 2 / -1; color: var(--muted); font-size: 0.93rem; }
+.goal p b { color: var(--ink); font-weight: 600; }
+.resources { display: grid; gap: 0.1rem; }
+.resources li { display: grid; grid-template-columns: 7.5rem minmax(0,1fr); gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
+.resources .type { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-2); padding-top: 0.25rem; }
+.resources a { font-weight: 600; }
+.resources small { display: block; color: var(--muted); font-size: 0.88rem; margin-top: 0.1rem; }
+@media (max-width: 560px) { .goal { grid-template-columns: 1fr; } .goal::before { grid-row: auto; } .goal p { grid-column: 1; } .resources li { grid-template-columns: 1fr; gap: 0.2rem; } }
+
 /* Summary statement */
 .statement { margin: 3rem 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .statement div { padding: 1.1rem 1.25rem; border-left: 1px solid var(--line); }
@@ -317,6 +347,7 @@ footer .wrap { padding-top: 1.25rem; padding-bottom: 2rem; font-size: 0.82rem; c
       <a href="#experience">Experience</a>
       <a href="#industry">Industry</a>
       <a href="#beyond">Beyond the classroom</a>
+      <a href="#next">Next steps</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -408,6 +439,18 @@ footer .wrap { padding-top: 1.25rem; padding-bottom: 2rem; font-size: 0.82rem; c
             <p>ViDA is the EU's reform of the VAT system. It moves cross-border business-to-business trade to structured e-invoicing and near real-time digital reporting to tax authorities, with a standard electronic invoice format mandatory from July 2030. Companies in Ireland and across the EU will need finance and ERP systems that can issue and report invoices this way.</p>
             <p>This is familiar ground for me. Latin America made the same move years ago, and I have worked on finance and payroll system projects in countries such as Brazil, Chile and Mexico, where electronic invoicing and digital statutory reporting are already mandatory.</p>
           </div>
+          <div class="vida-pillars" aria-label="The three pillars of ViDA">
+            <div class="pillar"><svg viewBox="0 0 34 34" aria-hidden="true" fill="none" stroke="#7fa8ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="32" height="32" rx="9" fill="rgba(127,168,255,0.12)" stroke="none"/><path d="M11 8h9l4 4v14H11z"/><path d="M20 8v4h4"/><path d="M14 17h7M14 21h5"/></svg><div><b>Digital reporting</b><span>E-invoicing and near real-time reporting</span></div></div>
+            <div class="pillar"><svg viewBox="0 0 34 34" aria-hidden="true" fill="none" stroke="#7fa8ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="32" height="32" rx="9" fill="rgba(127,168,255,0.12)" stroke="none"/><rect x="9" y="10" width="16" height="11" rx="2"/><path d="M13 25h8M17 21v4"/><circle cx="17" cy="15.5" r="2.2"/></svg><div><b>Platform economy</b><span>Platforms as deemed suppliers</span></div></div>
+            <div class="pillar"><svg viewBox="0 0 34 34" aria-hidden="true" fill="none" stroke="#7fa8ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="1" width="32" height="32" rx="9" fill="rgba(127,168,255,0.12)" stroke="none"/><circle cx="17" cy="17" r="8"/><path d="M9 17h16M17 9c2.5 2.4 2.5 13.6 0 16M17 9c-2.5 2.4-2.5 13.6 0 16"/></svg><div><b>Single VAT registration</b><span>One EU registration via OSS</span></div></div>
+          </div>
+          <ol class="timeline" aria-label="ViDA implementation timeline">
+            <li><span class="yr">Mar 2025</span><p>Package adopted by the EU</p></li>
+            <li><span class="yr">Jan 2027</span><p>OSS changes for single VAT registration</p></li>
+            <li><span class="yr">Jul 2028</span><p>Platform rules and wider single registration</p></li>
+            <li class="key"><span class="yr">Jul 2030</span><p>Mandatory e-invoicing and digital reporting for intra-EU B2B</p></li>
+            <li><span class="yr">Jan 2035</span><p>National systems converge</p></li>
+          </ol>
           <ul class="tags">
             <li>E-invoicing</li><li>Digital reporting requirements (DRR)</li><li>Real-time tax reporting</li>
             <li>Continuous transaction controls</li><li>VAT One Stop Shop (OSS)</li>
@@ -739,8 +782,11 @@ footer .wrap { padding-top: 1.25rem; padding-bottom: 2rem; font-size: 0.82rem; c
       <div>
         <h2>Volunteering and community</h2>
         <div class="prose">
-          <p>In 2024 I volunteered as a tutor on Hi Digital, a Vodafone and ALONE programme run with UL Student Volunteering that helps people over 65 build their digital skills, often starting from never having been online.</p>
-          <!-- TODO: reflection text (250–350 words): your contribution, impact on others, impact on your own development -->
+          <p>I believe technology should bring people closer together. In 2024 I saw what that means in practice as a tutor on Hi Digital, a Vodafone and ALONE programme run with UL Student Volunteering that helps people over 65 build their digital skills, often starting from never having been online.</p>
+          <p><b>My contribution.</b> I worked one to one with learners on laptops, tablets and smartphones, focusing on what each person actually needed. For many, that meant video calls and messaging apps to keep in touch with children and grandchildren living in other countries. One learner kept misplacing her iPhone, so I helped her set up Apple&rsquo;s Find My service; now, when she cannot find it, she can locate it from her computer. With another, I showed how an AI assistant could help in the kitchen: she takes a photo of what is in her fridge and gets meal ideas based on the ingredients she already has.</p>
+          <p><b>Impact on others.</b> These were small changes, but they solved real, everyday problems. Learners left with more independence, less worry, and a sense that technology was working for them rather than against them.</p>
+          <p><b>Impact on me.</b> This was personal. I left Brazil to build a life in Ireland, so I know what it means to have family on the other side of the world. Helping others close that distance changed how I see my own field: software is not only code, it is a tool that serves people. It also built skills I now rely on as a software engineering student: explaining technical ideas in plain language, staying patient when someone is stuck, and seeing a system through the eyes of a non-technical user, which is the foundation of good usability and accessibility.</p>
+          <p>Whether I am working on a payroll platform or a farm management system, the test is the same: can the person using it do what they need with confidence? Hi Digital taught me that technology is measured by the people it connects, not by how complex it is.</p>
         </div>
         <div class="gallery">
           <figure>
@@ -759,6 +805,57 @@ footer .wrap { padding-top: 1.25rem; padding-bottom: 2rem; font-size: 0.82rem; c
           </div>
           <a class="btn primary" href="docs/Claiton-Bueno-Reference-UL-Student-Volunteering.pdf" download>Download reference (PDF)</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="next">
+    <div class="wrap">
+      <div class="label">Where next</div>
+      <div>
+        <h2>Where I am going next</h2>
+        <div class="prose" style="margin-bottom:1.5rem">
+          <p>When this module began, I saw myself as a finance professional learning to code. I now see myself as someone who connects the two: I understand how payroll, accounting and ERP systems are used in real businesses, and I am building the engineering skills to improve them. I want employers to see me as reliable, curious and able to translate business needs into working systems. The area that still needs the most development is hands-on programming, and my plan for the next 12 months reflects that.</p>
+        </div>
+        <div class="goals">
+          <article class="glass goal">
+            <h3>Build public expertise in EU e-invoicing (ViDA)</h3><span class="due">Apr 2027</span>
+            <p><b>Why it matters:</b> It connects my Latin American e-invoicing experience to a real need for finance and ERP teams in Ireland.</p>
+            <p><b>Actions:</b> Study EN 16931 and Peppol, build a small invoice-validation demo, and publish two articles on my blog and LinkedIn.</p>
+          </article>
+          <article class="glass goal">
+            <h3>Build solid programming fundamentals in Java</h3><span class="due">Jun 2027</span>
+            <p><b>Why it matters:</b> Programming is the area of my profile that most needs work, and every residency role depends on it.</p>
+            <p><b>Actions:</b> Weekly private tuition; daily practice reading and tracing unfamiliar code before writing my own; one small Java project on GitHub each month.</p>
+          </article>
+          <article class="glass goal">
+            <h3>Take AgroFarm from prototype to MVP</h3><span class="due">Aug 2027</span>
+            <p><b>Why it matters:</b> It is my strongest technical artefact and joins my agribusiness background with engineering practice.</p>
+            <p><b>Actions:</b> PostgreSQL database, feature branches, a CI/CD pipeline and deployment on AWS, documented in the repository.</p>
+          </article>
+          <article class="glass goal">
+            <h3>Earn an AWS certification</h3><span class="due">Sep 2027</span>
+            <p><b>Why it matters:</b> DevOps and cloud are where I perform best, and a certification gives employers clear evidence of it.</p>
+            <p><b>Actions:</b> Follow the AWS Skill Builder learning path over the summer, complete practice exams, and sit the exam by the end of September.</p>
+          </article>
+          <article class="glass goal">
+            <h3>Secure a residency in financial, HCM or ERP systems</h3><span class="due">Per ISE schedule</span>
+            <p><b>Why it matters:</b> This is the bridge between my previous career and my next one.</p>
+            <p><b>Actions:</b> Tailor my CV and LinkedIn for each partner, follow up with contacts from Career Connect, and prepare for technical interviews with mock sessions.</p>
+          </article>
+        </div>
+
+        <h2 class="sub">Reading and resources</h2>
+        <ul class="resources">
+            <li><span class="type">Book</span><div><a href="https://www.oreilly.com/library/view/head-first-java/9781492091646/">Head First Java — Sierra, Bates &amp; Gee</a><small>Visual, exercise-based approach to the Java fundamentals I am strengthening.</small></div></li>
+            <li><span class="type">Book</span><div><a href="https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/">The Pragmatic Programmer — Thomas &amp; Hunt</a><small>Habits and judgement of good engineers, beyond any single language.</small></div></li>
+            <li><span class="type">Book</span><div><a href="https://itrevolution.com/product/the-devops-handbook-second-edition/">The DevOps Handbook — Kim, Humble, Debois &amp; Willis</a><small>How high-performing teams deliver software; the area I want to specialise in.</small></div></li>
+            <li><span class="type">Learning platform</span><div><a href="https://skillbuilder.aws/">AWS Skill Builder</a><small>Official free training and practice exams for my AWS certification goal.</small></div></li>
+            <li><span class="type">Newsletter</span><div><a href="https://newsletter.pragmaticengineer.com/">The Pragmatic Engineer — Gergely Orosz</a><small>How engineering teams in industry actually work, hire and grow.</small></div></li>
+            <li><span class="type">Official guidance</span><div><a href="https://www.revenue.ie/en/vat/vida-vat-modernisation/digital-age-vida.aspx">Revenue — ViDA and VAT modernisation</a><small>Irish timeline and requirements for the reform I want to work on.</small></div></li>
+            <li><span class="type">Industry body</span><div><a href="https://peppol.org/">OpenPeppol</a><small>The e-invoicing network and standards behind EU digital reporting.</small></div></li>
+            <li><span class="type">Career resource</span><div><a href="https://www.ipass.ie/">IPASS — Irish Payroll Association</a><small>Path to the Certificate in Payroll Techniques, to validate my payroll expertise in Ireland.</small></div></li>
+        </ul>
       </div>
     </div>
   </section>
