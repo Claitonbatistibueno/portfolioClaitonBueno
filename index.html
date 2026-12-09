@@ -172,6 +172,11 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-
 .event img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #16213a; border-bottom: 1px solid var(--glass-border); }
 .event .body { padding: 1.25rem 1.35rem 1.4rem; display: grid; gap: 0.8rem; align-content: start; }
 .event h3 { font-size: 1.1rem; }
+.event.wide { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto; }
+.event.wide .pics { display: grid; align-content: center; gap: 0.75rem; padding: 0.75rem; background: #0d1424; border-right: 1px solid var(--glass-border); }
+.event.wide .pics img { aspect-ratio: auto; height: auto; border: 0; border-radius: 10px; }
+.event .flag { justify-self: start; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--on-accent); background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 999px; padding: 0.15rem 0.6rem; }
+@media (max-width: 760px) { .event.wide { grid-template-columns: 1fr; } .event.wide .pics { border-right: 0; border-bottom: 1px solid var(--glass-border); } }
 .refl { display: grid; gap: 0.55rem; margin: 0; }
 .refl dt { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent-2); }
 .refl dd { margin: 0.1rem 0 0; color: var(--muted); font-size: 0.93rem; }
@@ -715,6 +720,21 @@ footer .wrap { padding-top: 1.25rem; padding-bottom: 2rem; font-size: 0.82rem; c
         <p class="intro">Reflections on talks, panels and workshops during the CS4431 Careers Lab module — what I took from each, and the skills they built.</p>
         <div class="legend"><span class="h">Hard skills</span><span class="s">Soft skills</span></div>
         <div class="events">
+          <article class="glass event wide">
+            <div class="pics"><img src="images/industry-shannonside-talk.jpg" alt="Brian Flynn presenting the Shannonside Capital guest talk to ISE students" loading="lazy"><img src="images/industry-shannonside.jpg" alt="Shannonside Capital slide describing its residency: AI systems that accelerate human investment research" loading="lazy"></div>
+            <div class="body">
+              <span class="flag">Where finance meets technology</span>
+              <p class="meta">ISE guest talk · Brian Flynn, founder and head of investment research</p>
+              <h3>Shannonside Capital — AI for investment research</h3>
+              <dl class="refl">
+                <div><dt>Key message</dt><dd>A Limerick-founded fund is using LLMs to analyse news, earnings calls and company data, and to shortlist companies for its analysts.</dd></div>
+                <div><dt>What surprised me</dt><dd>A small, lean team building serious AI tools, with a fully remote residency.</dd></div>
+                <div><dt>What challenged my thinking</dt><dd>The AI does not decide. It filters the noise so people can focus on judgement.</dd></div>
+                <div><dt>Career impact</dt><dd>It joined my two passions, finance and technology, and confirmed that my finance background is an advantage in fintech.</dd></div>
+              </dl>
+              <div class="skillset"><ul class="tags"><li class="hard">LLM-assisted analysis</li><li class="hard">Investment research</li><li class="hard">Data-driven scoring</li><li class="hard">Fintech</li><li class="soft">Remote collaboration</li><li class="soft">Business judgement</li></ul></div>
+            </div>
+          </article>
           <article class="glass event">
             <img src="images/industry-ai-panel.jpg" alt="Industry panel of eleven speakers seated in front of a screen reading AI at work, CSIS Hackathon 2026" loading="lazy">
             <div class="body">
